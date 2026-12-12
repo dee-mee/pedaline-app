@@ -31,6 +31,10 @@
   .btn{display:block;text-align:center;text-decoration:none;font-weight:700;border-radius:14px;padding:17px 22px;max-width:360px}
   .main{background:#FF5A1F;color:#0B0F19;font-size:19px}
   .small{font-size:14px;color:#a3a9b8;margin-top:14px;max-width:360px}
+  .stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:16px;font-weight:600}
+  .stats a{display:inline-flex;align-items:center;gap:7px;padding:6px 0;text-underline-offset:4px}
+  .stats #downloads{padding:6px 0}
+  .stats [hidden]{display:none}
   .shot{display:block;width:100%;height:auto}
   .hero .shot{max-width:310px;margin:26px auto -90px;border-radius:30px 30px 0 0}
   a:focus-visible,summary:focus-visible{outline:3px solid #FF5A1F;outline-offset:3px}
@@ -67,6 +71,7 @@
         <p class="lead">RideLine finds bike routes on quiet roads, guides you turn by turn, and records your distance, speed and climbing.</p>
         <a class="btn main" href="https://github.com/dee-mee/rideline-app/releases/latest/download/RideLine.apk">Download for Android</a>
         <p class="small">Free test version. Needs Android 8 or later.</p>
+        <p class="stats"><span id="downloads" hidden></span><a href="https://github.com/dee-mee/rideline-app"><svg width="17" height="17" viewBox="0 0 24 24" fill="#FF5A1F" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg><span id="star">Star RideLine on GitHub</span></a></p>
       </div>
       <img class="shot" src="img/ride.jpg" width="600" height="1298" alt="RideLine during a ride, with the next turn at the top and speed, distance and arrival time below the map">
     </div>
@@ -133,5 +138,23 @@
     <p style="margin-top:12px">Maps © OpenStreetMap contributors</p>
   </div>
 </footer>
+<script>
+// Live counts from GitHub. If GitHub can't be reached, the page simply shows no numbers.
+(function () {
+  var api = "https://api.github.com/repos/dee-mee/rideline-app";
+  var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); };
+  get(api + "/releases?per_page=100").then(function (list) {
+    var n = 0;
+    list.forEach(function (r) { r.assets.forEach(function (a) { if (/\.apk$/.test(a.name)) n += a.download_count; }); });
+    if (!n) return;
+    var el = document.getElementById("downloads");
+    el.textContent = n.toLocaleString("en") + (n === 1 ? " download" : " downloads");
+    el.hidden = false;
+  }).catch(function () {});
+  get(api).then(function (r) {
+    if (r.stargazers_count) document.getElementById("star").textContent = "Star on GitHub (" + r.stargazers_count.toLocaleString("en") + ")";
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>
