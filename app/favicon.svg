@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" rx="224" fill="#0B0F19"/>
+  <g transform="translate(512 512) scale(1.28) translate(-512 -505)"><defs>
+    <linearGradient id="route" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#FF7A3D"/>
+      <stop offset="1" stop-color="#FF4A12"/>
+    </linearGradient>
+  </defs>
+  <!-- the route: sweeps up from bottom-left, ending at a finish dot -->
+  <path d="M262 716 C 380 716, 410 646, 512 646 S 660 640, 762 600" fill="none" stroke="url(#route)" stroke-width="46" stroke-linecap="round"/>
+  <circle cx="262" cy="716" r="30" fill="#fff"/>
+  <circle cx="262" cy="716" r="13" fill="#0B0F19"/>
+  <circle cx="762" cy="600" r="34" fill="#fff"/>
+  <circle cx="762" cy="600" r="15" fill="#FF4A12"/>
+  <!-- the bike riding along it -->
+  <g fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="384" cy="470" r="92"/>
+    <circle cx="640" cy="470" r="92"/>
+    <path d="M384 470 L456 330 H596 L640 470"/>
+    <path d="M456 330 L520 470 L596 330"/>
+    <path d="M520 470 H384"/>
+    <path d="M456 330 L440 292 H404"/>
+    <path d="M596 330 L584 290 H624"/>
+  </g>
+  <circle cx="520" cy="470" r="20" fill="#fff"/>
+</g>
+</svg>

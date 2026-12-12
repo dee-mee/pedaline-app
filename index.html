@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RideLine: bike route planner and ride tracker for Android</title>
+<meta name="description" content="Download RideLine, a free cycling app for Android. Plan bike routes on quiet roads, get turn-by-turn directions and record every ride. Also works in your browser.">
+<link rel="canonical" href="https://dee-mee.github.io/rideline-app/">
+<meta name="theme-color" content="#0B0F19">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RideLine: plan it, ride it, keep every ride">
+<meta property="og:description" content="Free cycling app for Android. Bike routes on quiet roads, turn-by-turn directions and a record of every ride.">
+<meta property="og:url" content="https://dee-mee.github.io/rideline-app/">
+<meta property="og:image" content="https://dee-mee.github.io/rideline-app/img/icon-512.png">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"RideLine","operatingSystem":"Android 8.0 or later","applicationCategory":"SportsApplication","description":"Plan bike routes on quiet roads, ride with turn-by-turn directions and record every ride.","url":"https://dee-mee.github.io/rideline-app/","downloadUrl":"https://github.com/dee-mee/rideline-app/releases/latest/download/RideLine.apk","offers":{"@type":"Offer","price":"0","priceCurrency":"KES"}}
+</script>
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0B0F19;background:#fff}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  header{background:#0B0F19;color:#fff;padding:26px 0 0;overflow:hidden}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px}
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .hero>*{min-width:0}
+  h1{font-size:clamp(38px,6.4vw,62px);line-height:1.04;letter-spacing:-.035em;font-weight:800}
+  .lead{margin:18px 0 28px;color:#c5cad6;font-size:18px;max-width:32em}
+  .btn{display:block;text-align:center;text-decoration:none;font-weight:700;border-radius:14px;padding:17px 22px;max-width:360px}
+  .main{background:#FF5A1F;color:#0B0F19;font-size:19px}
+  .alt{margin-top:12px;border:1.5px solid #4a5163}
+  .small{font-size:14px;color:#a3a9b8;margin-top:14px;max-width:360px}
+  .shot{display:block;width:100%;height:auto}
+  .hero .shot{max-width:310px;margin:26px auto -90px;border-radius:30px 30px 0 0}
+  a:focus-visible,summary:focus-visible{outline:3px solid #FF5A1F;outline-offset:3px}
+  section{padding:60px 0}
+  h2{font-size:30px;letter-spacing:-.025em;line-height:1.15;margin-bottom:20px}
+  .feat{display:grid;grid-template-columns:repeat(2,1fr);gap:44px}
+  .feat .shot{border:1px solid #dfe2e8;border-radius:22px;max-width:300px}
+  h3{font-size:20px;letter-spacing:-.015em;margin:20px 0 4px}
+  .feat p,.muted{color:#4b5363}
+  .band{background:#F3F4F6}
+  ol{padding-left:24px;max-width:42em}
+  li{margin:0 0 12px;padding-left:6px}
+  details{border-top:1px solid #d5d9e0;padding:16px 0;max-width:46em}
+  summary{font-weight:650;cursor:pointer}
+  details p{margin-top:8px;color:#4b5363}
+  .priv p{max-width:44em;margin-bottom:12px;color:#333a49}
+  footer{border-top:1px solid #e3e6eb;padding:26px 0 40px;font-size:15px;color:#4b5363}
+  footer a{margin-right:18px}
+  @media(max-width:760px){
+    .hero{grid-template-columns:1fr;gap:0;padding-top:34px}
+    .feat{grid-template-columns:1fr;gap:38px}
+    .btn,.small{max-width:none}
+    section{padding:46px 0}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><img src="img/favicon.svg" width="40" height="40" alt="">RideLine</div>
+    <div class="hero">
+      <div>
+        <h1>Plan it. Ride it. Keep every ride.</h1>
+        <p class="lead">RideLine finds bike routes on quiet roads, guides you turn by turn, and records your distance, speed and climbing.</p>
+        <a class="btn main" href="https://github.com/dee-mee/rideline-app/releases/latest/download/RideLine.apk">Download for Android</a>
+        <a class="btn alt" href="app/">Open in your browser</a>
+        <p class="small">Free test version. Needs Android 8 or later. On iPhone, use the browser version.</p>
+      </div>
+      <img class="shot" src="img/ride.jpg" width="600" height="1298" alt="RideLine during a ride, with the next turn at the top and speed, distance and arrival time below the map">
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="install">
+  <div class="wrap">
+    <h2>How to install it on Android</h2>
+    <ol>
+      <li>Tap <strong>Download for Android</strong> above. If your browser says this type of file can be harmful, choose <strong>Download anyway</strong>. Browsers show this for every app from outside the Play Store.</li>
+      <li>Open <strong>RideLine.apk</strong> from your notifications or your Downloads folder.</li>
+      <li>The first time, Android asks for permission to install from your browser. Tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, then go back.</li>
+      <li>Tap <strong>Install</strong>. If Play Protect offers to scan the app, let it.</li>
+      <li>Open RideLine, create an account, and allow location <strong>While using the app</strong>.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What it does</h2>
+    <div class="feat">
+      <div>
+        <img class="shot" loading="lazy" src="img/plan.jpg" width="600" height="1298" alt="Planning a 5 km route in Nairobi with Flatter, Balanced and Direct choices and a height chart">
+        <h3>Choose the ride you want</h3>
+        <p>Pick a flatter, balanced or direct route, and see the time, distance and climbing before you leave.</p>
+      </div>
+      <div>
+        <img class="shot" loading="lazy" src="img/summary.jpg" width="600" height="1298" alt="Ride summary showing distance, moving time, climb, average speed and top speed">
+        <h3>See how it went</h3>
+        <p>Every ride is saved with its distance, moving time, climb, average and top speed. The Android app keeps recording with the screen off.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>If it won't install</h2>
+    <details><summary>“App not installed”, or it conflicts with another package</summary><p>You probably have an older test copy of RideLine. Uninstall it, then install this one. Log in again and your backed-up rides come back.</p></details>
+    <details><summary>“There was a problem parsing the package”</summary><p>The download may be incomplete, or your phone may run a version older than Android 8. Download it again from this page. On an older phone, use the browser version.</p></details>
+    <details><summary>The file opens as a zip, or won't open from WhatsApp</summary><p>Delete that copy and download it from this page. The file should be called RideLine.apk.</p></details>
+    <details><summary>My phone blocks it completely</summary><p>Some phones are set not to allow apps from outside the Play Store. Use the browser version instead: open it in Chrome, then choose <strong>Add to Home screen</strong> from the menu. Keep the screen on while you ride, because a browser stops recording when the screen is off.</p></details>
+    <details><summary>I have an iPhone</summary><p>Open the browser version in Safari, tap Share, then <strong>Add to Home Screen</strong>. Keep the screen on while you ride.</p></details>
+  </div>
+</section>
+
+<section class="priv" id="privacy">
+  <div class="wrap">
+    <h2>Your data</h2>
+    <p>You need an account with your name, email and a password. Your saved places, routes, rides (including the GPS track) and settings are backed up to it, stored with Supabase. Other riders can't see them.</p>
+    <p>To plan routes and show maps, RideLine sends the places you search for, your location and your route to OpenStreetMap-based services: the Valhalla route planner, Photon search and OpenStreetMap map tiles.</p>
+    <p>RideLine has no ads. Use your own judgement on the road: a suggested route can be wrong or out of date.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="https://github.com/dee-mee/rideline-app/issues">Report a problem</a>
+    <a href="https://github.com/dee-mee/rideline-app/releases">All versions</a>
+    <p style="margin-top:12px">Maps © OpenStreetMap contributors</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>RideLine</title>
+    <meta name="description" content="Plan, ride and record your bike trips." />
+    <meta name="theme-color" content="#0B0F19" />
+    <link rel="icon" type="image/svg+xml" href="/rideline-app/app/favicon.svg" />
+    <link rel="manifest" href="/rideline-app/app/manifest.webmanifest" />
+    <script>
+      try {
+        var t = localStorage.getItem("rideline_theme") || "system";
+        if (t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.classList.add("dark");
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      html, body { background: #0B0F19; margin: 0; }
+      .boot { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; background: #0B0F19; }
+      .boot-bar { width: 120px; height: 4px; border-radius: 9999px; background: rgba(255,255,255,.15); overflow: hidden; }
+      .boot-bar span { display: block; width: 40%; height: 100%; border-radius: 9999px; background: #FF5A1F; animation: boot-slide 1.2s cubic-bezier(.45,0,.55,1) infinite; }
+      @keyframes boot-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+      @media (prefers-reduced-motion: reduce) { .boot-bar span { animation: none; } }
+    </style>
+    <script type="module" crossorigin src="/rideline-app/app/assets/index-CYtveJgO.js"></script>
+    <link rel="stylesheet" crossorigin href="/rideline-app/app/assets/index-BURJLlT0.css">
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot" role="status" aria-label="Loading RideLine">
+        <img src="/rideline-app/app/favicon.svg" width="64" height="64" alt="" />
+        <div class="boot-bar"><span></span></div>
+      </div>
+    </div>
+  </body>
+</html>
