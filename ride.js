@@ -1,5 +1,5 @@
 /*
-  RideLine: the page is the ride.
+  Pedaline: the page is the ride.
 
   You're reading the whole engine. No three.js, no GSAP, no build step: WebGL2 and one
   82 KB file (city.bin) holding the streets, buildings, trees and hills between Kilimani
@@ -611,8 +611,8 @@ async function start() {
   root.classList.add("live"); resize(); cur = target(); addEventListener("resize", resize);
   canvas.addEventListener("webglcontextlost", () => root.classList.remove("live"));
   requestAnimationFrame(frame);
-  window.rideline = { city, go: (p) => { cur = p; scrollTo({ top: track.offsetTop + p * (track.offsetHeight - innerHeight), behavior: "instant" }); render(p, 1); } };
-  console.log(`%cRideLine%c  ${city.count.toLocaleString("en")} real buildings, ${(bytes.length / 1024).toFixed(0)} KB of Nairobi unpacked, no libraries.\nPress W for the wireframe. rideline.go(0.8) takes you under the Expressway.`, "font:800 22px Overpass,sans-serif;color:#FF5A1F", "font:14px Overpass,sans-serif");
+  window.pedaline = { city, go: (p) => { cur = p; scrollTo({ top: track.offsetTop + p * (track.offsetHeight - innerHeight), behavior: "instant" }); render(p, 1); } };
+  console.log(`%cPedaline%c  ${city.count.toLocaleString("en")} real buildings, ${(bytes.length / 1024).toFixed(0)} KB of Nairobi unpacked, no libraries.\nPress W for the wireframe. pedaline.go(0.8) takes you under the Expressway.`, "font:800 22px Overpass,sans-serif;color:#FF5A1F", "font:14px Overpass,sans-serif");
   controls();
   if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
@@ -643,5 +643,5 @@ function controls() {
   for (const ev of ["pointerup", "pointercancel"]) ui.prof.addEventListener(ev, () => { held = false; });
   ui.prof.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); stop(); scrollBy({ top: d * track.offsetHeight * .02, behavior: "instant" }); } });
 }
-start().catch((e) => { root.classList.remove("live"); console.warn("RideLine: showing the still version.", e); });
+start().catch((e) => { root.classList.remove("live"); console.warn("Pedaline: showing the still version.", e); });
 })();
