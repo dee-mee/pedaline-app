@@ -145,3 +145,20 @@ footer a{padding:6px 0;display:inline-block}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:760px),(orientation:portrait){.hero::before{background:linear-gradient(#0b0f19e0,#0b0f19b8 36%,#0b0f1900 56%)}}
 @media(max-width:380px){.star{font-size:14px}.brand{font-size:20px}.top{--g:16px}}
+
+/* ---- reviews ---- */
+.reviews{background:var(--day)}
+.reviews[hidden]{display:none}
+.score{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:22px}
+.score .big{font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.score .stars{font-size:26px;color:var(--hot);letter-spacing:2px}
+.score .of{font-size:18px;color:var(--grey);font-weight:600}
+.cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px;margin-top:clamp(28px,4vw,48px)}
+.cards li{background:#fff;border-radius:20px;padding:26px 26px 22px;display:flex;flex-direction:column;gap:12px}
+.cards li[hidden]{display:none}
+.cards .stars{color:var(--hot);font-size:20px;letter-spacing:2px;line-height:1}
+.cards .said{font-size:18px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
+.cards .who{margin-top:auto;font-size:15px;color:var(--grey);font-weight:600}
+.reviews .btn.dark{margin-top:28px;background:var(--ink);color:#fff}
+.reviews .btn.dark:hover{background:#262c3b}
+.reviews .note{margin-top:28px;color:var(--grey);max-width:40em}

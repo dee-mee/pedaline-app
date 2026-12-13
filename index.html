@@ -127,6 +127,16 @@
   </div>
 </section>
 
+<section class="reviews" id="reviews" hidden>
+  <div class="wrap">
+    <h2>What riders say</h2>
+    <p class="score" id="score"></p>
+    <ul class="cards" id="cards"></ul>
+    <button class="btn dark" id="more" type="button" hidden></button>
+    <p class="note">Ride with Pedaline? Rate it in the app: <strong>Me</strong>, then <strong>Rate Pedaline</strong>. Reviews are checked before they appear here.</p>
+  </div>
+</section>
+
 <section class="help">
   <div class="wrap two">
     <div>
@@ -178,6 +188,45 @@
   get(api).then(function (r) {
     if (r.stargazers_count) document.getElementById("star").textContent = r.stargazers_count.toLocaleString("en") + (r.stargazers_count === 1 ? " star" : " stars");
   }).catch(function () {});
+})();
+</script>
+<script>
+// Approved reviews from the app (Supabase). The key is the public one the app uses too;
+// the database only ever gives it approved reviews, without who wrote them.
+(function () {
+  var url = "https://zbnkhvjuyvpeepykxnvi.supabase.co/rest/v1/reviews?select=rating,comment,name,created_at&order=created_at.desc&limit=200";
+  var key = "sb_publishable_c7Pawv1TGJ3E_l3gkzb4mA_KqRqaiQP";
+  var SHOW = 6;
+  fetch(url, { headers: { apikey: key } }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (list) {
+    if (!list.length) return;
+    var avg = list.reduce(function (s, r) { return s + r.rating; }, 0) / list.length;
+    var score = document.getElementById("score");
+    score.innerHTML = '<span class="big"></span><span class="stars" aria-hidden="true"></span><span class="of"></span>';
+    score.querySelector(".big").textContent = avg.toFixed(1);
+    score.querySelector(".stars").textContent = stars(Math.round(avg));
+    score.querySelector(".of").textContent = "out of 5, from " + list.length + (list.length === 1 ? " rider" : " riders");
+    var cards = document.getElementById("cards");
+    list.forEach(function (r, i) {
+      var li = document.createElement("li");
+      if (i >= SHOW) li.hidden = true;
+      var st = document.createElement("p"); st.className = "stars"; st.textContent = stars(r.rating);
+      st.setAttribute("aria-label", r.rating + " out of 5 stars");
+      li.appendChild(st);
+      if (r.comment) { var c = document.createElement("p"); c.className = "said"; c.textContent = r.comment; li.appendChild(c); }
+      var who = document.createElement("p"); who.className = "who";
+      who.textContent = (r.name || "Anonymous rider") + "\u2002·\u2002" + new Date(r.created_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+      li.appendChild(who);
+      cards.appendChild(li);
+    });
+    var more = document.getElementById("more");
+    if (list.length > SHOW) {
+      more.textContent = "Show all " + list.length + " reviews";
+      more.hidden = false;
+      more.onclick = function () { [].forEach.call(cards.children, function (li) { li.hidden = false; }); more.hidden = true; };
+    }
+    document.getElementById("reviews").hidden = false;
+  }).catch(function () {});
+  function stars(n) { return "\u2605\u2605\u2605\u2605\u2605".slice(0, n) + "\u2606\u2606\u2606\u2606\u2606".slice(0, 5 - n); }
 })();
 </script>
 </body>
