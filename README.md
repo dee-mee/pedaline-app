@@ -28,4 +28,4 @@ A free cycling app for Android: plan bike routes on quiet roads, ride with turn-
 
 If Pedaline is useful to you, a star helps other cyclists find it.
 
-This is a test version. Maps © OpenStreetMap contributors.
+Maps © OpenStreetMap contributors.
